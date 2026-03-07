@@ -1,22 +1,18 @@
 import { useState, useEffect, useRef } from "react";
-import { flushSync } from "react-dom";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import ServicesDropdown from "./ServicesDropdown";
 import { services } from "../data/servicesData";
-
+import img from "../assets/images/Logo.png";
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const location = useLocation();
   const menuRef = useRef(null);
 
-  // Close mobile menu on route change
   useEffect(() => {
-    flushSync(() => {
-      setMobileOpen(false);
-      setMobileServicesOpen(false);
-    });
-  }, [location]);
+    setMobileOpen(false);
+    setMobileServicesOpen(false);
+  }, [location.pathname]);
 
   // Close on outside click
   useEffect(() => {
@@ -36,18 +32,12 @@ export default function Navbar() {
       <div className="container">
         <div className="navbar-inner">
           <Link to="/" className="navbar-logo">
+            <img
+              src= {img}
+              alt="Logo"
+              className="navbar-logo-img"
+            />
             Prasad<span>Galgale</span>
-            {/* <span
-              style={{
-                fontSize: "0.65rem",
-                fontFamily: "var(--font-body)",
-                fontWeight: 400,
-                color: "var(--text-muted)",
-                marginLeft: "0.25rem",
-              }}
-            >
-              CA · CPA India
-            </span> */}
           </Link>
 
           {/* Desktop Nav */}

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
+import { Helmet } from "react-helmet-async";
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
@@ -38,6 +39,28 @@ export default function Contact() {
 
   return (
     <>
+      <Helmet>
+        <title>
+          Contact Us | Prasad Galgale - Virtual CFO & Accounting Services
+        </title>
+        <meta
+          name="description"
+          content="Get in touch with Prasad Galgale for Virtual CFO, bookkeeping, financial modelling and accounting services. Available for clients in UK, US, UAE, Australia, and India."
+        />
+        <meta
+          name="keywords"
+          content="contact, Virtual CFO, bookkeeping, financial modelling, accounting, chartered accountant, UK, US, UAE, Australia, India"
+        />
+        <meta property="og:title" content="Contact Us | Prasad Galgale" />
+        <meta
+          property="og:description"
+          content="Let's connect and discuss your financial needs. Remote-first, sync-friendly Virtual CFO and accounting services."
+        />
+        <meta property="og:type" content="website" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="author" content="Prasad Galgale" />
+        <link rel="canonical" href="https://www.prasadgalgale.com/contact" />
+      </Helmet>
       <div className="page-hero">
         <div className="container">
           <div className="section-label">Contact</div>

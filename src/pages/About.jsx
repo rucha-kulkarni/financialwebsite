@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import img from "../assets/images/Abt2.png";
 
 const timeline = [
@@ -67,6 +68,28 @@ const industries = [
 export default function About() {
   return (
     <>
+      <Helmet>
+        <title>About Prasad Galgale</title>
+        <meta
+          name="description"
+          content="Learn about Prasad Galgale, a Chartered Accountant with 7+ years of experience in accounting, taxation, audit, and financial consulting for startups and SMEs across India, UK, US, and UAE."
+        />
+        <meta
+          name="keywords"
+          content="Chartered Accountant, Finance Consultant, CFO Services, Bookkeeping, Taxation, Audit, Financial Modeling, India"
+        />
+        <meta
+          property="og:title"
+          content="About Prasad Galgale | Chartered Accountant & Finance Expert"
+        />
+        <meta
+          property="og:description"
+          content="Discover Prasad Galgale's expertise in providing financial solutions for businesses globally. 7+ years of experience in accounting and finance consulting."
+        />
+        <meta property="og:type" content="website" />
+        <meta name="author" content="Prasad Galgale" />
+        <meta name="canonical" href="https://www.prasadgalgale.com/about" />
+      </Helmet>
       {/* Hero */}
       <div className="about-hero">
         <div className="container">
@@ -111,7 +134,7 @@ export default function About() {
               </div>
             </div>
 
-            <div>
+            <div className="about-image-wrap">
               <img src={img} alt="Prasad Galgale" className="about-photo" />
             </div>
           </div>
@@ -224,7 +247,9 @@ export default function About() {
       <footer className="footer">
         <div className="container">
           <div className="footer-bottom" style={{ paddingTop: "2rem" }}>
-            <span>© 2025 Prasad Galgale. — Chartered Accountant · CPA India</span>
+            <span>
+              © 2025 Prasad Galgale. — Chartered Accountant · CPA India
+            </span>
             <span>caprasadgalgale@gmail.com · +91 7066336680</span>
           </div>
         </div>

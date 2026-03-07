@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-import TypingText from '../components/TypingText';
-import TestimonialSection from '../components/TestimonialSection';
-import { services } from '../data/servicesData';
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
+import TypingText from "../components/TypingText";
+import TestimonialSection from "../components/TestimonialSection";
+import { services } from "../data/servicesData";
 import img1 from "../assets/images/Abt3.png";
 import quickbooksLogo from "../assets/tools/quickbooks.svg";
 import zohoLogo from "../assets/tools/zoho.jpeg";
@@ -45,7 +46,8 @@ const whyItems = [
   },
 ];
 
-const REVEAL_TEXT = 'From Bookkeeping to Financial Strategies — all at one place'.split(' ');
+const REVEAL_TEXT =
+  "From Bookkeeping to Financial Strategies — all at one place".split(" ");
 
 export default function Home() {
   const revealRef = useRef(null);
@@ -63,7 +65,7 @@ export default function Home() {
           observer.disconnect();
         }
       },
-      { threshold: 0.4 }
+      { threshold: 0.4 },
     );
     if (revealRef.current) observer.observe(revealRef.current);
     return () => observer.disconnect();
@@ -71,6 +73,43 @@ export default function Home() {
 
   return (
     <>
+      <Helmet>
+        <title>
+          Prasad Galgale - CPA India | Virtual CFO, Financial Consultant &
+          Bookkeeping Services
+        </title>
+        <meta
+          name="description"
+          content="Expert virtual CFO and bookkeeping services from Prasad Galgale, CPA India. 7+ years helping startups and businesses with financial strategies, bookkeeping, and investor-ready reports across UK, US, UAE, Australia, and India."
+        />
+        <meta
+          name="keywords"
+          content="virtual CFO, bookkeeping services, CPA India, QuickBooks, Xero, financial modeling, GST filing, VAT filing, startup accounting"
+        />
+        <meta name="author" content="Prasad Galgale" />
+        <meta
+          property="og:title"
+          content="Virtual CFO & Bookkeeping Services | Prasad Galgale"
+        />
+        <meta
+          property="og:description"
+          content="Expert financial strategies and bookkeeping from a CPA with 7+ years of global experience. Serving UK, US, UAE, Australia, and India."
+        />
+
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content=" Prasad Galgale | Virtual CFO, 
+           Financial Consultant & Bookkeeping Services"
+        />
+        <meta
+          name="twitter:description"
+          content="Expert virtual CFO and bookkeeping services. From financial modeling to GST filing - all in one place."
+        />
+        <link rel="canonical" href="https://www.prasadgalgale.com/" />
+      </Helmet>
+
       {/* ── HERO ── */}
       <section className="hero">
         <div className="container">
