@@ -2227,9 +2227,10 @@ p {
     max-width: 100%;
   }
 
-  .about-photo {
+  .about-hero {
     max-width: 260px;
     border-radius: 14px;
+    padding: 3rem 0 4rem;
   }
 }
 
@@ -2256,7 +2257,7 @@ p {
     margin-top: 20px;
   }
 
-  .about-photo {
+  .about-hero {
     max-width: 260px;
     border-radius: 14px;
     padding: 3rem 0 4rem;

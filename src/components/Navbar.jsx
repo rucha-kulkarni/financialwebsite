@@ -2,7 +2,6 @@ import { useState, useEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import ServicesDropdown from "./ServicesDropdown";
 import { services } from "../data/servicesData";
-import img from "../assets/images/Logo.png";
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
@@ -32,11 +31,6 @@ export default function Navbar() {
       <div className="container">
         <div className="navbar-inner">
           <Link to="/" className="navbar-logo">
-            <img
-              src= {img}
-              alt="Logo"
-              className="navbar-logo-img"
-            />
             Prasad<span>Galgale</span>
           </Link>
 
