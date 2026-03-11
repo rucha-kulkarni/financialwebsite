@@ -508,7 +508,7 @@ p {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1fr 420px;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
   gap: 3rem;
   align-items: start;
   width: 100%;
@@ -573,7 +573,7 @@ p {
   font-weight: 700;
   line-height: 1.15;
   color: var(--primary);
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.5rem;
   word-break: break-word;
   overflow-wrap: break-word;
 }
@@ -1072,13 +1072,11 @@ p {
 
 .about-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 2fr 1fr;
   gap: 5rem;
-  /* balanced — was 4rem which was fine but 5rem gives more breathing room */
   align-items: center;
 }
 
-/* ✅ Added: image wrap needs position + flex so photo centers within its column */
 .about-image-wrap {
   position: relative;
   display: flex;
@@ -1100,7 +1098,6 @@ p {
   pointer-events: none;
 }
 
-/* ✅ Single clean rule — removed duplicate, photo fills column and centers */
 .about-photo {
   width: 100%;
   max-width: 420px;
@@ -1928,6 +1925,9 @@ p {
     gap: 2.5rem;
   }
 
+  .about-hero {
+    padding: 4rem 0 3rem;
+  }
   .footer-grid {
     grid-template-columns: 1.5fr 1fr 1fr;
   }
@@ -2062,10 +2062,11 @@ p {
   }
 
   .founder-photo {
-    max-width: 260px;
-    margin: 0 auto;
+    width: 100%;
+    max-width: 340px;
   }
-
+  
+  /* margin: 0 auto; */
   .founder-placeholder {
     height: 220px;
   }
@@ -2220,7 +2221,8 @@ p {
   }
 
   .founder-photo {
-    max-width: 220px;
+    width: 100%;
+    max-width: 340px;
   }
 
   .about-image-wrap {
@@ -2228,7 +2230,6 @@ p {
   }
 
   .about-hero {
-    max-width: 260px;
     border-radius: 14px;
     padding: 3rem 0 4rem;
   }
@@ -2258,8 +2259,38 @@ p {
   }
 
   .about-hero {
-    max-width: 260px;
     border-radius: 14px;
     padding: 3rem 0 4rem;
+  }
+}
+/* ===== GLOBAL WIDTH FIX ===== */
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+section,
+.hero,
+.about-hero,
+.service-hero,
+.page-hero {
+  width: 100%;
+}
+
+/* Fluid container on tablets + mobiles */
+@media (max-width: 1024px) {
+  .container {
+    max-width: 100%;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+/* Full bleed mobile */
+@media (max-width: 600px) {
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
   }
 }
